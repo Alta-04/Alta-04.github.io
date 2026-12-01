@@ -1,0 +1,66 @@
+/* VOICE  quiet terminal at night; the scene is the star, text sits in calm panels
+   IDEA   a live ASCII renderer: every project becomes a 3D point cloud drawn in characters, morphing as you scroll
+   PICTURE full-screen canvas: the current project's shape, lit and rotating, with a stats line and its own source code beside it
+   COLOUR near-black #05070a, pale cyan text, each scene brings 3 colours of its own
+   TYPE   JetBrains Mono for everything
+   LAYOUT laptop: text panels in the left 44%, scene centred in the right side; phone: scene behind, panels full width with a solid ground */
+body.is-ascii{background:#060606;color:#ededed;color-scheme:dark}
+#v-ascii{font:14.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#ededed;position:relative}
+#v-ascii canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;touch-action:pan-y}
+#v-ascii canvas.bloom{z-index:1;pointer-events:none;filter:blur(9px) brightness(2) saturate(1.4);mix-blend-mode:screen;opacity:.9;image-rendering:auto}
+#v-ascii .pan{box-shadow:0 0 40px rgba(255,255,255,.03)}
+#v-ascii h1{color:#e9f8ff;text-shadow:0 0 22px rgba(155,231,255,.55),0 0 2px #9be7ff}
+#v-ascii section:nth-of-type(4n+1) h2{color:#9be7ff;text-shadow:0 0 18px rgba(155,231,255,.5)}
+#v-ascii section:nth-of-type(4n+2) h2{color:#ffb3d1;text-shadow:0 0 18px rgba(255,179,209,.5)}
+#v-ascii section:nth-of-type(4n+3) h2{color:#c3a6ff;text-shadow:0 0 18px rgba(195,166,255,.5)}
+#v-ascii section:nth-of-type(4n) h2{color:#8ef0c0;text-shadow:0 0 18px rgba(142,240,192,.5)}
+#v-ascii .pr{color:#8ef0c0;text-shadow:0 0 10px rgba(142,240,192,.5)}
+#v-ascii h1 .cur{background:#9be7ff;box-shadow:0 0 14px #9be7ff}
+#v-ascii .hud{position:fixed;left:16px;bottom:14px;z-index:3;font-size:12px;color:#8f8f8f;display:flex;flex-wrap:wrap;gap:4px 18px;pointer-events:none;max-width:calc(100vw - 32px)}
+#v-ascii .hud b{color:#ededed;font-weight:600}
+#v-ascii .code{position:fixed;right:16px;bottom:14px;z-index:3;width:min(430px,34vw);background:rgba(6,6,6,.82);border:1px solid #262626;border-radius:6px;overflow:hidden;font-size:11.5px;pointer-events:none}
+#v-ascii .code header{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #262626;color:#8f8f8f}
+#v-ascii .code header span:last-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ededed;box-shadow:0 0 8px #fff;margin-right:6px;vertical-align:1px}
+#v-ascii .code pre{margin:0;padding:8px 0;height:7.4em;overflow:hidden;line-height:1.2;color:#6f6f6f}
+#v-ascii .code pre div{padding:0 10px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#v-ascii .code pre div.hl{background:rgba(255,255,255,.1);color:#ededed}
+#v-ascii .code pre i{display:inline-block;width:2.6em;color:#444;font-style:normal}
+#v-ascii section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:80px max(4vw,16px) 90px}
+#v-ascii .pan{width:min(560px,44vw);background:rgba(6,6,6,.72);border:1px solid #262626;border-radius:6px;padding:22px 24px;backdrop-filter:blur(2px);opacity:.35;transform:translateY(20px);transition:opacity .5s,transform .6s}
+#v-ascii .on .pan{opacity:1;transform:none}
+#v-ascii .pr{color:#ededed}
+#v-ascii .pr::before{content:"$ "}
+#v-ascii h1{font-size:clamp(40px,6vw,74px);line-height:1;margin:8px 0 14px;font-weight:600;letter-spacing:-.02em}
+#v-ascii h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:6px 0 10px;font-weight:600}
+#v-ascii h1 .cur{display:inline-block;width:.5em;height:.9em;background:#ededed;vertical-align:-.08em;margin-left:6px;animation:bk 1s steps(2) infinite}
+@keyframes bk{50%{opacity:0}}
+#v-ascii .roles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+#v-ascii .roles li{border:1px solid #333;padding:1px 8px;border-radius:3px;font-size:13px}
+#v-ascii p{margin:0 0 10px}
+#v-ascii .dim{color:#8f8f8f}
+#v-ascii ul.pts{margin:8px 0 0;padding:0;list-style:none}
+#v-ascii ul.pts li{padding-left:20px;position:relative;margin-bottom:6px;font-size:14px}
+#v-ascii ul.pts li::before{content:"->";position:absolute;left:0;color:#ededed}
+#v-ascii .why{margin-top:12px;border-left:2px solid #ededed;padding:4px 0 4px 12px;font-size:13.5px;color:#cfcfcf}
+#v-ascii .why b{color:#ededed;font-weight:600}
+#v-ascii .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#v-ascii .st span{font-size:12px;color:#8f8f8f;border:1px dashed #333;padding:0 6px}
+#v-ascii .kv{display:grid;grid-template-columns:10em minmax(0,1fr);gap:4px 14px;font-size:13.5px}
+#v-ascii .kv dt{color:#ededed}
+#v-ascii .kv dd{margin:0}
+#v-ascii a{color:#ededed}
+#v-ascii .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#v-ascii .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ededed;border-radius:4px;text-decoration:none}
+#v-ascii .links a:hover,#v-ascii .links a:focus-visible{background:#ededed;color:#060606;outline:none}
+#v-ascii .hint{font-size:12px;color:#6f6f6f;margin-top:14px}
+#v-ascii .wip{color:#ffd27a}
+@media(prefers-reduced-motion:reduce){#v-ascii .pan{transition:none;opacity:1;transform:none}#v-ascii h1 .cur{animation:none}}
+@media(max-width:860px){
+  #v-ascii .pan{width:100%;background:rgba(6,6,6,.86)}
+  #v-ascii section{align-items:flex-end;padding-bottom:110px}
+  #v-ascii section:first-of-type{align-items:flex-end}
+  #v-ascii .code{display:none}
+  #v-ascii .hud{left:0;right:0;bottom:0;max-width:none;padding:8px 12px;background:rgba(6,6,6,.92);border-top:1px solid #262626}
+  #v-ascii .hud span:first-child{display:none}
+  #v-ascii .kv{grid-template-columns:minmax(0,1fr)}
+}

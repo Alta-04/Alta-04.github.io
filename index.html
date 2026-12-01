@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roger E Portfolio</title>
+<meta name="description" content="Roger E: full-stack, XR/game, robotics and AI developer. Four ways to view one portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E3%83%89%E3%83%B3%EF%BC%81" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&family=Bangers&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet and assured; the four versions are the colour, the shell stays out of their way
+   IDEA   a gallery wall: four framed pieces with museum captions underneath
+   PICTURE the four previews, each a tiny live sample of its version
+   COLOUR warm paper #f7f5f1 / night #0e0d0c, ink and one warm grey; each preview brings its own palette
+   TYPE   Instrument Serif for the name and captions, Inter for the small print
+   LAYOUT name and one line on top, 2x2 framed previews with captions below; phone: one column. Glass switcher centred at the top */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#0e0d0c);--ink:light-dark(#171512,#f1ede6);--mute:light-dark(#7b746b,#9c958b);--rule:light-dark(rgba(23,21,18,.1),rgba(241,237,230,.1));--frame:light-dark(#fff,#171513);--sh:light-dark(0 1px 2px rgba(40,30,20,.05),0 1px 2px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+/* liquid-glass switcher: frosted, translucent, with a bright inner rim; light or dark glass to suit the page behind */
+#sw{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:2px;padding:5px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 10px 30px rgba(20,15,10,.14),0 1px 3px rgba(20,15,10,.08);
+  font:500 13.5px Inter,system-ui,sans-serif;letter-spacing:-.005em}
+#sw a{color:#2a2622;text-decoration:none;padding:0 15px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;transition:background .2s,color .2s}
+#sw a:hover{background:rgba(255,255,255,.55)}
+#sw a[aria-current=page]{background:#171512;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#sw a:focus-visible{outline:2px solid #171512;outline-offset:1px}
+body.is-game #sw,body.is-ascii #sw,body.b-dark #sw,body.pick-dark #sw{background:linear-gradient(180deg,rgba(60,58,56,.5),rgba(20,20,20,.38));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
+body.is-game #sw a,body.is-ascii #sw a,body.b-dark #sw a,body.pick-dark #sw a{color:#ece8e2}
+body.is-game #sw a:hover,body.is-ascii #sw a:hover,body.b-dark #sw a:hover,body.pick-dark #sw a:hover{background:rgba(255,255,255,.12)}
+body.is-game #sw a[aria-current=page],body.is-ascii #sw a[aria-current=page],body.b-dark #sw a[aria-current=page],body.pick-dark #sw a[aria-current=page]{background:rgba(255,255,255,.92);color:#111}
+/* chooser */
+.pick{max-width:1120px;margin:0 auto;padding:clamp(96px,12vw,150px) max(5vw,20px) 72px}
+.pick h1{font:400 clamp(72px,11vw,148px)/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:0}
+.pick .r{margin:22px 0 0;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 0}
+.pick .r span:not(:last-child)::after{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;margin:0 12px;vertical-align:middle;opacity:.6}
+.pick .q{margin:clamp(40px,6vw,64px) 0 26px;font:italic 400 clamp(24px,2.4vw,30px)/1.2 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(18px,2.4vw,28px)}
+.tile{display:block;text-decoration:none;color:inherit}
+.tile .pv{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(40,30,20,.06),0 18px 40px rgba(60,40,20,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tile:hover .pv,.tile:focus-visible .pv{transform:translateY(-4px);box-shadow:0 2px 4px rgba(40,30,20,.06),0 28px 60px rgba(60,40,20,.14)}
+.tile:focus-visible{outline:none}.tile:focus-visible .pv{outline:2px solid var(--ink);outline-offset:4px}
+.tile .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.tile .cap b{font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.tile .cap span{font-size:14px;color:var(--mute);text-align:right}
+.tile .cap span::after{content:" →";display:inline-block;transition:transform .25s}
+.tile:hover .cap span::after{transform:translateX(3px)}
+.t-manga{background:#fff;background-image:radial-gradient(#111 .9px,transparent 1.2px);background-size:6px 6px}
+.t-manga .mg{position:absolute;inset:12px;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:9px}
+.t-manga .mg u{position:relative;display:block;background:#fff;border:3px solid #111;overflow:hidden;text-decoration:none}
+.t-manga .m1{grid-row:span 2;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
+.t-manga .burst{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,#111 0 1.4deg,#fff 1.4deg 7deg)}
+.t-manga .m1 em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);font:400 clamp(34px,5vw,58px)/1 Bangers,Impact,sans-serif;letter-spacing:.04em;font-style:normal;color:#111;background:#fff;border:3px solid #111;padding:6px 14px 0;white-space:nowrap}
+.t-manga .mg .m2{clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);background-image:radial-gradient(#111 1px,transparent 1.3px);background-size:6px 6px}
+.t-manga .bub{position:absolute;left:24%;top:22%;background:#fff;border:3px solid #111;border-radius:50%;padding:10px 18px;font:400 22px Bangers,Impact,sans-serif;color:#111}
+.t-manga .mg .m3{background:#e3172d;display:grid;place-items:center}
+.t-manga .jp{font:400 clamp(24px,3vw,36px)/1 "Dela Gothic One",sans-serif;color:#fff;-webkit-text-stroke:1.5px #111;transform:rotate(-8deg)}
+.t-game{background:#e60012}
+.t-game i{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(-62deg,#0b0b0b 0 26px,transparent 26px 64px)}
+.t-game em{position:absolute;left:7%;top:50%;transform:translateY(-50%) rotate(-7deg);font:400 clamp(30px,4.4vw,54px)/.9 Anton,Impact,sans-serif;background:#fff;color:#000;padding:6px 16px;font-style:normal;box-shadow:8px 8px 0 #000}
+.t-ascii{background:#060606;display:grid;place-items:center}
+.t-ascii pre{margin:0;font:11px/1.05 "JetBrains Mono",monospace;color:#d8f3ff;text-shadow:0 0 8px rgba(155,231,255,.7);white-space:pre}
+.t-build{background:radial-gradient(60% 60% at 85% 0%,rgba(255,196,132,.45),transparent 70%),#fbf7f1}
+.t-build i{position:absolute;left:12%;top:24%;width:58%;height:26%;border:1px solid #c26b2e;border-radius:6px;background:rgba(194,107,46,.06)}
+.t-build i::after{content:"h1 · 640 × 96";position:absolute;left:-1px;top:-24px;font:500 11px Inter,sans-serif;background:#c26b2e;color:#fff;padding:2px 8px;border-radius:999px}
+.t-build u{position:absolute;left:12%;top:60%;width:40%;height:10px;border-radius:5px;background:rgba(29,27,24,.12)}
+.t-build u+u{top:68%;width:30%}
+.t-build s{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid;transform:rotate(-28deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.note{margin-top:clamp(36px,5vw,56px);padding-top:20px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#app{min-height:100vh}
+.loading{display:grid;place-items:center;min-height:100vh;color:var(--mute);font-size:15px}
+@media(max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}#sw{left:10px;right:10px;transform:none;justify-content:space-between}#sw a{padding:0 6px;flex:1;justify-content:center;font-size:13px}}
+</style>
+</head>
+<body>
+<nav id="sw" aria-label="Portfolio versions">
+  <a href="#">All</a><a href="#manga">Manga</a><a href="#game">Game</a><a href="#ascii">ASCII</a><a href="#build">Build</a>
+</nav>
+<main id="app">
+  <div class="pick" id="picker">
+    <h1>Roger E</h1>
+    <p class="r"><span>Full-Stack Developer</span><span>XR/Game Developer</span><span>Robotics &amp; Automation</span><span>AI &amp; Computer Vision</span><span>UI/UX Designer</span></p>
+    <p class="q">One portfolio, four ways to see it.</p>
+    <div class="tiles">
+      <a class="tile" href="#manga"><div class="pv t-manga"><div class="mg"><u class="m1"><i class="burst"></i><em>MANGA!</em></u><u class="m2"><b class="bub">…!</b></u><u class="m3"><span class="jp">ドン！</span></u></div></div><div class="cap"><b>Manga</b><span>Ink panels that slide in</span></div></a>
+      <a class="tile" href="#game"><div class="pv t-game"><i></i><em>PRESS START</em></div><div class="cap"><b>Game</b><span>A stylish JRPG menu</span></div></a>
+      <a class="tile" href="#ascii"><div class="pv t-ascii"><pre id="ap"></pre></div><div class="cap"><b>ASCII</b><span>Live character-art scenes</span></div></a>
+      <a class="tile" href="#build"><div class="pv t-build"><i></i><u></u><u></u><s style="left:72%;top:48%;color:#3a6df0"></s><s style="left:34%;top:76%;color:#d98e1f"></s><s style="left:82%;top:20%;color:#1f9e6e"></s></div><div class="cap"><b>Build</b><span>Cursors assemble the page</span></div></a>
+    </div>
+    <p class="note"><span>Same content in every version: projects, experience, skills and contact.</span><span>Switch any time from the bar at the top.</span></p>
+  </div>
+</main>
+
+<script type="module">
+{
+const app = document.getElementById('app');
+const picker = document.getElementById('picker');
+const sw = document.getElementById('sw');
+const VIEWS = ['manga', 'game', 'ascii', 'build'];
+let cleanup = null, token = 0;
+
+/* little live ASCII ring on the chooser tile */
+const ap = document.getElementById('ap');
+let apT = 0, apRaf = 0;
+const apDraw = () => {
+  const W = 70, H = 16, ch = ' .:-=+*#%@', g = [];
+  for (let y = 0; y < H; y++) { let row = ''; for (let x = 0; x < W; x++) {
+    const u = (x - W / 2) / (W / 2), v = (y - H / 2) / (H / 2) * 1.9;
+    const r = Math.hypot(u, v), a = Math.atan2(v, u);
+    const val = Math.max(0, 1 - Math.abs(r - .62 - .08 * Math.sin(a * 3 + apT)) * 6) * (0.6 + .4 * Math.sin(a + apT * 1.3));
+    row += ch[Math.max(0, Math.min(9, Math.floor(val * 9)))]; } g.push(row); }
+  ap.textContent = g.join('\n'); apT += .05; apRaf = requestAnimationFrame(apDraw);
+};
+
+function css(href) {
+  if (document.querySelector(`link[data-v="${href}"]`)) return Promise.resolve();
+  return new Promise(res => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.dataset.v = href; l.onload = l.onerror = res; document.head.appendChild(l); });
+}
+
+async function route() {
+  const v = location.hash.slice(1);
+  const my = ++token;
+  if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+  document.body.className = '';
+  for (const a of sw.querySelectorAll('a')) { if (a.getAttribute('href') === (VIEWS.includes(v) ? '#' + v : '#')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  if (!VIEWS.includes(v)) {
+    sw.hidden = false; app.replaceChildren(picker); window.scrollTo(0, 0);
+    { const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255]; document.body.classList.toggle('pick-dark', (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) < 128); }
+    cancelAnimationFrame(apRaf); apDraw(); return;
+  }
+  cancelAnimationFrame(apRaf);
+  sw.hidden = false;
+  const wrap = document.createElement('div'); wrap.className = 'loading'; wrap.textContent = 'Loading ' + v + '…';
+  app.replaceChildren(wrap);
+  try {
+    const [mod] = await Promise.all([import(`./v/${v}.js`), css(`./v/${v}.css`)]);
+    if (my !== token) return;
+    const root = document.createElement('div'); root.id = 'v-' + v;
+    app.replaceChildren(root); document.body.className = 'is-' + v; window.scrollTo(0, 0);
+    cleanup = mod.mount(root) || null;
+  } catch (e) {
+    wrap.textContent = 'This version could not load. Try another from the bar above.';
+    console.error(e);
+  }
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

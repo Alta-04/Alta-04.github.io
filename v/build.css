@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap");
+/* VOICE  quiet, warm and exact, like a product page from a great hardware company
+   IDEA   a studio canvas building the page live: agent cursors frame each block, then type its copy in
+   PICTURE the hero being set: warm amber frame with handles and a size tag, named cursors at work over an ivory page
+   COLOUR light (default): ivory #fbf7f1, ink #1d1b18, amber #b5651d; dark: espresso #14100c, cream #f4ece2, amber #e8a462
+   TYPE   Instrument Serif for display and small italic labels, Inter (optical sizes) for reading, tight tracking on large sizes
+   LAYOUT one column at 1120px: nav, hero, figures, work grid, experience, skills, records, contact; phone: one column */
+#v-build{--bg:#fbf7f1;--ink:#1d1b18;--soft:#3f3a34;--mute:#7a7168;--rule:rgba(29,27,24,.1);--card:#fff;--cardb:rgba(29,27,24,.07);--acc:#b5651d;--acc2:#c99a4b;--chip:rgba(29,27,24,.05);
+  --shadow:0 1px 2px rgba(60,40,20,.05),0 18px 48px rgba(120,80,30,.08);--wire:#c26b2e;--wirebg:rgba(194,107,46,.06);--g1:rgba(255,196,132,.42);--g2:rgba(255,231,200,.7);--art:#f6f0e7;
+  position:relative;padding-top:52px;padding-bottom:96px;min-height:100vh;overflow-x:clip;color:var(--ink);
+  background:radial-gradient(60vw 40vw at 85% -8%,var(--g1),transparent 65%),radial-gradient(50vw 40vw at 0% 30%,var(--g2),transparent 65%),var(--bg);
+  font:17px/1.55 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
+#v-build[data-t=dark]{--bg:#14100c;--ink:#f4ece2;--soft:#ddd0c1;--mute:#a69888;--rule:rgba(244,236,226,.1);--card:#1d1813;--cardb:rgba(244,236,226,.08);--acc:#e8a462;--acc2:#f0c27f;--chip:rgba(244,236,226,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 48px rgba(0,0,0,.35);--wire:#e8a462;--wirebg:rgba(232,164,98,.07);--g1:rgba(196,104,36,.24);--g2:rgba(110,52,20,.28);--art:#17120e}
+body.is-build{background:#fbf7f1}
+body.is-build.b-dark{background:#14100c}
+#v-build a{color:inherit}
+#v-build .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,20px)}
+#v-build h1,#v-build h2,#v-build h3{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1}
+#v-build h1 em,#v-build h2 em,#v-build h3 em{font-style:italic;color:var(--acc)}
+#v-build p{margin:0}
+#v-build .b{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+#v-build .b.done{opacity:1;transform:none}
+#v-build .lbl2{font:italic 400 19px "Instrument Serif",Georgia,serif;color:var(--mute);letter-spacing:0}
+/* nav */
+#v-build nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+#v-build nav.top b{font:400 28px "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+#v-build nav.top ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+#v-build nav.top a{color:var(--mute);text-decoration:none;font-size:15px}
+#v-build nav.top a:hover,#v-build nav.top a:focus-visible{color:var(--ink)}
+#v-build .tog{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);font-size:14px;color:var(--soft);background:var(--card);box-shadow:var(--shadow)}
+#v-build .tog:hover,#v-build .tog:focus-visible{border-color:var(--acc);color:var(--ink)}
+#v-build .tog svg{width:16px;height:16px}
+/* hero */
+#v-build .hero{padding:clamp(56px,9vw,120px) 0 clamp(36px,5vw,60px);text-align:center}
+#v-build .hero .lbl2{margin-bottom:14px}
+#v-build .hero h1{font-size:clamp(76px,13vw,176px);letter-spacing:-.03em;line-height:.92}
+#v-build .hero h1 span{color:var(--acc)}
+#v-build .roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;max-width:820px}
+#v-build .roles span{font-size:15px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--soft)}
+#v-build .hero .sum{margin:28px auto 0;color:var(--soft);font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:46ch;letter-spacing:-.016em}
+#v-build .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;justify-content:center}
+#v-build .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--rule);background:var(--card);transition:transform .2s,box-shadow .2s}
+#v-build .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#v-build .btn:hover,#v-build .btn:focus-visible{transform:translateY(-1px);box-shadow:var(--shadow);outline:none}
+#v-build .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px);padding:28px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center}
+#v-build .stats b{display:block;font:400 clamp(44px,5.6vw,72px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+#v-build .stats span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+/* sections */
+#v-build section{padding-top:clamp(72px,10vw,140px)}
+#v-build .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+#v-build .sh h2{font-size:clamp(52px,7vw,96px);letter-spacing:-.025em}
+#v-build .sh p{color:var(--mute);font-size:16px;max-width:36ch}
+#v-build .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#v-build .card{background:var(--card);border:1px solid var(--cardb);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+#v-build .card.big{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:22px;align-items:center}
+#v-build .art{background:var(--art);border-radius:16px;aspect-ratio:400/260;overflow:hidden}
+#v-build .art svg{width:100%;height:100%;display:block}
+#v-build svg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#v-build svg .th{fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 5}
+#v-build svg .tone{fill:none;stroke:var(--cardb)}
+#v-build svg .hat{stroke:var(--mute);stroke-width:1.4}
+#v-build svg .f1{fill:var(--chip)}#v-build svg .f2{fill:color-mix(in srgb,var(--acc) 30%,transparent)}#v-build svg .fi{fill:var(--ink)}#v-build svg .fb{fill:var(--art)}
+#v-build svg text{font:600 11px Inter;fill:var(--bg)}
+#v-build .card h3{font-size:34px;letter-spacing:-.015em}
+#v-build .big h3{font-size:clamp(44px,4.6vw,64px)}
+#v-build .card .sub{color:var(--mute);font-size:15px}
+#v-build .card .lead{color:var(--soft);font-size:16px}
+#v-build .card ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:6px}
+#v-build .card .why{border-left:2px solid var(--acc);padding-left:14px;font-size:15px;color:var(--soft)}
+#v-build .card .why b{color:var(--acc);font-weight:600}
+#v-build .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+#v-build .chips span{font-size:12.5px;font-weight:500;color:var(--mute);background:var(--chip);border-radius:999px;padding:3px 10px}
+#v-build .wip{font:italic 400 17px "Instrument Serif",Georgia,serif;color:var(--acc);margin-left:8px}
+#v-build .xp{display:grid;grid-template-columns:13em minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--rule)}
+#v-build .xp .w{font:italic 400 20px "Instrument Serif",Georgia,serif;color:var(--mute)}
+#v-build .xp h3{font-size:clamp(34px,3.4vw,44px)}
+#v-build .xp .o{color:var(--mute);margin:6px 0 12px;font-size:16px}
+#v-build .xp ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:6px;font-size:16px}
+#v-build .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#v-build .sk div{background:var(--card);border:1px solid var(--cardb);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+#v-build .sk b{display:block;margin-bottom:6px;font:400 28px "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+#v-build .sk span{color:var(--soft);font-size:15px}
+#v-build .rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+#v-build .rw{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+#v-build .rw b{font-weight:600}
+#v-build .rw em{display:block;font-style:normal;color:var(--mute);font-size:15px}
+#v-build .rw span{font:italic 400 19px "Instrument Serif",Georgia,serif;color:var(--acc);white-space:nowrap}
+#v-build .contact{margin-top:clamp(80px,10vw,140px);border-radius:32px;padding:clamp(28px,4vw,48px) clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--cardb);box-shadow:var(--shadow);overflow:hidden}
+#v-build .contact .me{margin:0;align-self:start;justify-self:center;width:100%;display:flex;justify-content:center}
+#v-build .contact .me img{display:block;width:auto;max-width:100%;height:auto;max-height:460px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%),linear-gradient(0deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect}
+#v-build .contact .ct{align-self:center}
+#v-build .contact .cta{justify-content:flex-start}
+#v-build .contact p.ct-p{margin-left:0}
+#v-build .contact h2{font-size:clamp(56px,8.5vw,120px);letter-spacing:-.03em}
+#v-build .contact p{color:var(--soft);margin:18px 0 0;max-width:46ch;font-size:18px}
+#v-build .contact .lbl2{margin:0 0 10px}
+#v-build footer{margin-top:44px;padding:22px 0;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* typing caret */
+#v-build .typing::after{content:"";display:inline-block;width:2px;height:.9em;background:var(--acc);margin-left:3px;vertical-align:-.08em;animation:caret .8s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+/* overlay: frames, guides, agents, status pill */
+#v-build .ov{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+#v-build .wire{position:absolute;border:1px solid var(--wire);background:var(--wirebg);border-radius:6px}
+#v-build .wire::before,#v-build .wire::after{content:"";position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid var(--wire);border-radius:2px}
+#v-build .wire::before{left:-4px;top:-4px}
+#v-build .wire::after{right:-4px;bottom:-4px}
+#v-build .wire i{position:absolute;left:-1px;top:-24px;font:500 11.5px Inter,sans-serif;color:var(--bg);background:var(--wire);padding:2px 8px;border-radius:999px;white-space:nowrap;font-style:normal;letter-spacing:0}
+#v-build .wire.out{opacity:0;transition:opacity .4s}
+#v-build .guide{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--wire),transparent);opacity:.5}
+#v-build .vguide{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--wire),transparent);opacity:.35}
+#v-build .ag{position:absolute;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}
+#v-build .ag svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18));transform-origin:2px 2px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#v-build .ag span{transition:opacity .3s}
+#v-build.parked .ag span{opacity:0}
+#v-build .ag svg path{stroke:var(--bg)}
+#v-build .ag span{position:absolute;left:16px;top:17px;font:500 11.5px Inter,sans-serif;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+#v-build .pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--cardb);box-shadow:var(--shadow);font:500 13px Inter,sans-serif;color:var(--soft);white-space:nowrap;max-width:calc(100vw - 20px)}
+#v-build .pill .dots{display:flex}
+#v-build .pill .dots i{width:10px;height:10px;border-radius:50%;margin-left:-3px;border:2px solid var(--card)}
+#v-build .pill .pb{width:90px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+#v-build .pill .pb u{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+#v-build .pill button{all:unset;cursor:pointer;min-height:34px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 13px Inter,sans-serif;display:inline-flex;align-items:center}
+#v-build .pill button:hover,#v-build .pill button:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){#v-build .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#v-build .card.big{grid-column:span 2}}
+@media(max-width:680px){
+  #v-build .card.big,#v-build .sk,#v-build .rec,#v-build .xp,#v-build .contact{grid-template-columns:minmax(0,1fr)}
+  #v-build .contact .me{order:2;max-width:340px;justify-self:center}
+  #v-build .contact .ct{padding-bottom:0}
+  #v-build .grid{grid-template-columns:minmax(0,1fr)}#v-build .card.big{grid-column:auto}
+  #v-build .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #v-build .xp{gap:6px}
+  #v-build nav.top ul{gap:16px}
+  #v-build .pill .pb,#v-build .pill .lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){#v-build .b{opacity:1;transform:none;transition:none}}

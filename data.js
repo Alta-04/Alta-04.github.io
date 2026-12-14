@@ -5,7 +5,7 @@ export const D = {
   summary: 'Third-year CSE student and Student Research Intern at the ABB Robotics Centre of Excellence, building across the whole stack: web and mobile apps, robotics and automation, edge and IoT devices, and games. I learn new tools by shipping with them, use AI tools deliberately to move faster, and do my best work on an unfamiliar problem with a deadline.',
   contact: {
     city: 'Chennai, India',
-    email: 'rogersounderraj@gmail.com',
+    email: 'rogerworksofficial@gmail.com',
     github: 'https://github.com/Alta-04',
     linkedin: 'https://www.linkedin.com/in/roger-e-a41075328/'
   },
@@ -15,7 +15,8 @@ export const D = {
       lead: 'Turns a plain webcam into a game controller. You walk, jump, crouch, dodge and swing, and real games respond.',
       pts: ['Tracks full body and both hands at 14–18 FPS and detects walk, jog, sprint, jump, crouch, dodge, head turn, weapon swings and hand gestures.',
             'Four-layer pipeline with swappable JSON per-game profiles, proven in a native Godot 4 runner, Minecraft (keyboard and mouse emulation) and Ghost of Tsushima (virtual Xbox gamepad).',
-            'Control app with a live input HUD, calibration and profile switching, plus hands-free calibrate, pause and quit gestures.'],
+            'Control app with a live input HUD, calibration and profile switching, plus hands-free calibrate, pause and quit gestures.',
+            'Released open source on GitHub (Alta-04/project-ukiyo) under a licence and announced on Reddit, so others can use, review and improve it.'],
       why: 'Ghost of Tsushima gets a virtual gamepad instead of keys: walking pace and head turn are continuous signals that map onto analog sticks, and keys would flatten them to on or off.',
       sfx: 'JUMP!' },
     { id: 'gofa', t: 'GoFa VR Teleoperation', sub: 'Move a cobot with your hand', cat: ['robo', 'xr'],
@@ -30,7 +31,8 @@ export const D = {
       lead: 'An AI agent that fills forms, searches and navigates for you without ever seeing your personal data.',
       pts: ['The AI plans with field types and placeholders; real values from a local vault are filled in by code at execution.',
             'On-device redaction blurs faces with an Ultra-Light RFB-320 detector (1.2 MB, ONNX Runtime Web) and masks sensitive text in screenshots through Tesseract.js OCR.',
-            'A rule engine classifies every field as Safe, Sensitive or High-risk; planning runs on local 8B LLMs, Qwen and Ministral, compared head to head.'],
+            'A rule engine classifies every field as Safe, Sensitive or High-risk; planning runs on local 8B LLMs, Qwen and Ministral, compared head to head.',
+            'Co-built with a friend and released open source on GitHub under a licence, so the community can test it and send fixes.'],
       why: 'Privacy is enforced by architecture, not by trusting the model: the AI never receives a real value, so there is nothing for it to leak.',
       sfx: 'REDACT' },
     { id: 'aqua', t: 'AquaQuest', sub: 'Gamified groundwater conservation', cat: ['web', 'design'],

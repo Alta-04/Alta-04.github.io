@@ -136,7 +136,7 @@ export function mount(root) {
   const S = [...root.querySelectorAll('section')];
   const small = innerWidth < 700, N = small ? 1800 : 3400;
   const cache = {}; const shape = k => k === 'me' ? (cache.me || shape('pose')) : (cache[k] || (cache[k] = build(SH[k], N, 1 + Object.keys(SH).indexOf(k) * 97)));
-  const face = new Image(); face.onload = () => { cache.me = buildFace(face, N); lastSrc = ''; }; face.src = './v/me-ascii.png';
+  const face = new Image(); face.onload = () => { cache.me = buildFace(face, N); lastSrc = ''; }; face.src = './v/me-ascii.webp';
   const jit = new Float32Array(N * 3); { const r = rng(5); for (let i = 0; i < N * 3; i++) jit[i] = r() * 2 - 1; }
   const RAMP = ' .:-=+*#%@';
 

@@ -41,7 +41,7 @@ export function mount(root) {
   <div class="page cover">
     <div class="pn c-main tone" data-in="l" style="--i:0">${speed(3, 55, 40, 90)}
       <h1>${esc(D.name)}</h1>
-      <div class="fig"><img src="./v/me-manga.webp" alt="Roger E, drawn in manga style with headphones" width="672" height="900"></div>
+      <div class="fig"><img fetchpriority="high" src="./v/me-manga.webp" srcset="./v/me-manga-420.webp 420w, ./v/me-manga-560.webp 560w, ./v/me-manga.webp 672w" sizes="(max-width: 680px) 82vw, 450px" alt="Roger E, drawn in manga style with headphones" width="672" height="900"></div>
       <span class="sfx v" style="left:18px;right:auto;top:auto;bottom:22px">${SFX.cover}</span>
     </div>
     <div class="pn c-side" data-in="r" style="--i:1"><ul class="roles">${D.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>

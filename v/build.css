@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap");
 /* VOICE  quiet, warm and exact, like a product page from a great hardware company
    IDEA   a studio canvas building the page live: agent cursors frame each block, then type its copy in
    PICTURE the hero being set: warm amber frame with handles and a size tag, named cursors at work over an ivory page
@@ -98,7 +97,9 @@ body.is-build.b-dark{background:#14100c}
 #v-build .contact .lbl2{margin:0 0 10px}
 #v-build footer{margin-top:44px;padding:22px 0;border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* typing caret */
-#v-build .typing::after{content:"";display:inline-block;width:2px;height:.9em;background:var(--acc);margin-left:3px;vertical-align:-.08em;animation:caret .8s steps(2) infinite}
+/* untyped text stays in the layout but invisible, so blocks never change size while they type; the caret sits where typing has reached and takes no space */
+#v-build .gh{color:transparent!important;-webkit-text-fill-color:transparent;position:relative}
+#v-build .gh.cur::before{content:"";position:absolute;left:-1px;top:.12em;width:2px;height:.9em;background:var(--acc);animation:caret .8s steps(2) infinite}
 @keyframes caret{50%{opacity:0}}
 /* overlay: frames, guides, agents, status pill */
 #v-build .ov{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
@@ -121,6 +122,8 @@ body.is-build.b-dark{background:#14100c}
 #v-build .pill .dots i{width:10px;height:10px;border-radius:50%;margin-left:-3px;border:2px solid var(--card)}
 #v-build .pill .pb{width:90px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
 #v-build .pill .pb u{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+#v-build .pill{transition:opacity .4s,transform .4s}
+#v-build.parked .pill{opacity:0;pointer-events:none;transform:translate(-50%,14px)}
 #v-build .pill button{all:unset;cursor:pointer;min-height:34px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 13px Inter,sans-serif;display:inline-flex;align-items:center}
 #v-build .pill button:hover,#v-build .pill button:focus-visible{background:var(--ink);color:var(--bg)}
 /* build states: wrong colour, selection, copied, lifted for dragging, button prototype */
@@ -167,5 +170,6 @@ body.is-build.b-dark{background:#14100c}
   #v-build nav.top ul{gap:16px}
   #v-build .pill .pb,#v-build .pill .lbl{display:none}
   #v-build .fab{right:14px;bottom:78px;width:50px;height:50px}
+  #v-build.parked .fab{bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#v-build .fab .rg{animation:none}#v-build .b{opacity:1;transform:none;transition:none}}

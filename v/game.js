@@ -16,7 +16,7 @@ export function mount(root) {
   <section id="g-status" class="wrap obs" aria-labelledby="gh-status">
     <div class="sh"><h2 id="gh-status">Status</h2><span class="jp" lang="ja">ステータス</span><div class="slash"></div></div>
     <div class="stat">
-      <div class="por rv" style="--i:0"><img src="./v/me-manga.webp" alt="Roger E, drawn in manga style with headphones" width="672" height="900"></div>
+      <div class="por rv" style="--i:0"><img fetchpriority="high" src="./v/me-manga.webp" srcset="./v/me-manga-420.webp 420w, ./v/me-manga-560.webp 560w, ./v/me-manga.webp 672w" sizes="(max-width: 680px) 70vw, 540px" alt="Roger E, drawn in manga style with headphones" width="672" height="900"></div>
       <div class="card rv" style="--i:1">
         <span class="jp" lang="ja">主人公</span><h3>${esc(D.name)}</h3>
         <span class="cls">Student Research Intern · Year 3 CSE</span>

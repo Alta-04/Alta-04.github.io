@@ -43,7 +43,7 @@ export function mount(root) {
     <div class="rec">${[...D.education, ...D.recognition].map(([a, s, w]) => `<div class="rw b"><div><b>${esc(a)}</b><em>${esc(s)}</em></div><span>${esc(w)}</span></div>`).join('')}</div>
   </section>
 
-  <div class="contact" id="b-contact"><figure class="me b"><img src="./v/me-manga.webp" alt="Roger E, drawn in manga style with headphones" width="672" height="900" loading="lazy"></figure><div class="ct"><p class="lbl2 b">Say hello</p><h2 class="b">Let's build <em>something.</em></h2><p class="b">Open to internships in full-stack, game and XR development, and robotics software. ${esc(c.city)}.</p>
+  <div class="contact" id="b-contact"><figure class="me b"><img src="./v/me-manga.webp" srcset="./v/me-manga-420.webp 420w, ./v/me-manga-560.webp 560w, ./v/me-manga.webp 672w" sizes="(max-width: 680px) 70vw, 420px" alt="Roger E, drawn in manga style with headphones" width="672" height="900" loading="lazy"></figure><div class="ct"><p class="lbl2 b">Say hello</p><h2 class="b">Let's build <em>something.</em></h2><p class="b">Open to internships in full-stack, game and XR development, and robotics software. ${esc(c.city)}.</p>
     <div class="cta"><a class="btn pri b" href="mailto:${c.email}">Email ${esc(c.email)}</a><a class="btn b" href="${c.github}">GitHub · Alta-04</a><a class="btn b" href="${c.linkedin}">LinkedIn</a></div></div></div>
   <footer class="b"><span>© 2026 ${esc(D.name)}</span><span>Built in plain HTML, CSS and JavaScript</span></footer>
   </div>
@@ -68,7 +68,7 @@ export function mount(root) {
   lt.textContent = blocks.length;
   let built = 0, alive = true;
   let park = () => {};
-  const done = el => { if (el.classList.contains('done')) return; el.classList.add('done'); built++; ly.textContent = built; pb.style.setProperty('--p', built / blocks.length); if (built === blocks.length) setTimeout(() => park(), 700); };
+  const done = el => { if (el.classList.contains('done')) return; el.classList.add('done'); built++; ly.textContent = built; pb.style.setProperty('--p', built / blocks.length); if (built === blocks.length) { try { sessionStorage.setItem('rb-built', '1'); } catch (e) {} setTimeout(() => park(), 700); } };
   if (reduced()) { blocks.forEach(done); return () => document.body.classList.remove('b-dark'); }
 
 
@@ -92,25 +92,36 @@ export function mount(root) {
 
   const GLYPH = 'abcdefghijklmnopqrstuvwxyz#%&*+=<>/';
   const rnd = t => t.replace(/\S/g, () => GLYPH[(Math.random() * GLYPH.length) | 0]);
-  // Empty an element's text now; the returned function types (or decodes) it back in, keeping the markup.
+  // Hide an element's text now; the returned function types (or decodes) it back in, keeping the markup.
+  // Typed text keeps the rest of the line in place as invisible "ghost" text, so every block already has
+  // its final size and nothing below it moves while it types.
   const prep = (el, scr) => {
     const nodes = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: x => x.data.trim() ? 1 : 3 });
     while (tw.nextNode()) nodes.push([tw.currentNode, tw.currentNode.data]);
     const total = nodes.reduce((s, [, t]) => s + t.length, 0);
     let fin = false;
-    nodes.forEach(([x, t]) => x.data = scr ? rnd(t) : '');
-    el._finish = () => { fin = true; nodes.forEach(([x, t]) => x.data = t); el.classList.remove('typing'); };
+    const parts = nodes.map(([x, t]) => {
+      if (scr) { x.data = rnd(t); return null; }
+      const w = document.createElement('span'), typed = document.createTextNode(''), gh = document.createElement('span');
+      gh.className = 'gh'; gh.textContent = t; w.append(typed, gh); x.replaceWith(w); return { w, typed, gh };
+    });
+    const restore = () => nodes.forEach(([x, t], i) => { x.data = t; const p = parts[i]; if (p && p.w.parentNode) p.w.replaceWith(x); });
+    el._finish = () => { fin = true; restore(); el.classList.remove('typing'); };
     return (k = 1) => new Promise(res => {
-      done(el); if (!total || fin) return res();
+      done(el); if (!total || fin) { restore(); return res(); }
       if (!scr) el.classList.add('typing');
       // typing takes time in proportion to the text (within limits), stretched or squeezed by the cursor's tempo
       const dur = Math.min(scr ? 750 : 950, Math.max(scr ? 380 : 300, total * (scr ? 6 : 22))) * k, t0 = performance.now();
       const step = now => {
         if (!alive || fin) return res();
         const shown = Math.min(total, Math.ceil(total * Math.min(1, (now - t0) / dur))); let left = shown;
-        for (const [x, t] of nodes) { const c = Math.min(t.length, Math.max(0, left));
-          x.data = scr ? t.slice(0, c) + rnd(t.slice(c)) : t.slice(0, c); left -= t.length; }
-        if (shown < total) requestAnimationFrame(step); else { el.classList.remove('typing'); res(); }
+        let cur = -1;
+        nodes.forEach(([x, t], i) => { const c = Math.min(t.length, Math.max(0, left)), p = parts[i];
+          if (c < t.length && cur < 0) cur = i;
+          if (scr) x.data = t.slice(0, c) + rnd(t.slice(c));
+          else { p.typed.data = t.slice(0, c); p.gh.textContent = t.slice(c); p.gh.classList.toggle('cur', i === cur); }
+          left -= t.length; });
+        if (shown < total) requestAnimationFrame(step); else { el.classList.remove('typing'); restore(); res(); }
       };
       requestAnimationFrame(step);
     });
@@ -250,8 +261,18 @@ export function mount(root) {
     swap(s, s._orig); s.classList.remove('sel');
     await typeIn(s, false, a.k);
   }
+  // while a block is built it keeps the exact size it will end with, so placeholders and swaps never move the page
+  const lock = el => { const r = el.getBoundingClientRect(); el.style.boxSizing = 'border-box'; el.style.height = r.height + 'px';
+    if (el._op === 'grp' || el._op === 'btn' || getComputedStyle(el).display.startsWith('inline')) {
+      el.style.width = r.width + 'px'; el.style.overflow = 'hidden'; if (r.height < 56) el.style.whiteSpace = 'nowrap'; } };
+  const unlock = el => { ['boxSizing', 'minHeight', 'width', 'height', 'whiteSpace', 'overflow'].forEach(p => el.style[p] = ''); };
   async function task(a, el, L) {
     if (el.classList.contains('done')) return;
+    lock(el);
+    await run(a, el, L);
+    if (L()) unlock(el);
+  }
+  async function run(a, el, L) {
     if (el._rc) { el.style.setProperty('--wc', WRONG[(Math.random() * WRONG.length) | 0]); el.classList.add('wrong'); }
     const op = el._op;
     if (op === 'drag') await drag(a, el, L);
@@ -355,6 +376,7 @@ export function mount(root) {
   const aim = (a, t) => { a.el.querySelector('svg').style.transform = `rotate(${(t * 180 / Math.PI) + 306}deg)`; };
   park = async () => {
     if (parked || !alive) return; parked = true; root.classList.add('parked');
+    if (seen) { agents.forEach(a => { a.el.style.opacity = 0; }); fab.classList.add('on'); return; }
     await Promise.all(agents.map((a, i) => { a.k = 1; const [x, y, t] = ring(i, 1); aim(a, t); return tween(a, x, y, 900 + i * 50); }));
     if (!parked) return;
     const t0 = performance.now(), SPIN = 1300, SHUT = 650;
@@ -379,13 +401,13 @@ export function mount(root) {
     if (el._dirty) swap(el, el._orig); else if (el._finish) el._finish();
     el._finish = null;
     el.classList.remove('typing', 'wrong', 'sel', 'copied', 'lift', 'proto');
-    ['transform', 'transition', 'borderRadius', 'minWidth'].forEach(p => el.style[p] = ''); el.style.removeProperty('--wc');
+    ['transform', 'transition', 'borderRadius', 'minWidth', 'boxSizing', 'minHeight', 'width', 'height', 'whiteSpace', 'overflow'].forEach(p => el.style[p] = ''); el.style.removeProperty('--wc');
   };
   const halt = () => { epoch++; ov.innerHTML = ''; root.querySelectorAll('.ghost').forEach(g => g.remove()); Object.values(groups).forEach(G => G.ok()); for (const g in groups) delete groups[g]; agents.forEach(a => { a.tid++; a.busy = false; a.q.length = 0; a.cur = null; a.k = 1; a.el.classList.remove('grab'); a.tipEl.classList.remove('on'); }); };
 
   root.querySelector('.skip').addEventListener('click', () => { halt(); blocks.forEach(el => { clean(el); done(el); }); });
   const replay = () => {
-    halt();
+    seen = false; halt();
     scrollTo({ top: root.getBoundingClientRect().top + scrollY, behavior: 'auto' });
     unpark();
     built = 0; ly.textContent = 0; pb.style.setProperty('--p', 0); queued.clear();
@@ -394,5 +416,23 @@ export function mount(root) {
   root.querySelector('.again').addEventListener('click', replay);
   fab.addEventListener('click', replay);
 
-  return () => { alive = false; cancelAnimationFrame(orb); io.disconnect(); agents.forEach(a => a.el.remove()); document.body.classList.remove('b-dark'); };
+  // a section the reader scrolls past before the crew reaches it is finished at once, so fast readers never see blanks
+  let sTick = 0;
+  const passed = () => { sTick = 0; if (parked) return;
+    const busy = new Set(agents.map(a => a.cur && a.cur.el).filter(Boolean));
+    for (const el of blocks) {
+      if (el.classList.contains('done') || busy.has(el) || el.getBoundingClientRect().bottom > 0) continue;
+      agents.forEach(a => { const i = a.q.findIndex(t => t.el === el); if (i >= 0) a.q.splice(i, 1); });
+      if (el._op === 'grp') { const G = group(el); if (G.lead === el && !G.copied) { G.copied = true; G.at = performance.now(); G.ok(); } }
+      queued.add(el); clean(el); done(el);
+    }
+  };
+  const onScroll = () => { if (!sTick) sTick = requestAnimationFrame(passed); };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // already watched the build this session: show the finished page straight away, crew tucked into the corner button
+  let seen = false; try { seen = sessionStorage.getItem('rb-built') === '1'; } catch (e) {}
+  if (seen) { halt(); blocks.forEach(el => { queued.add(el); done(el); }); }
+
+  return () => { alive = false; halt(); clearInterval(tick); tick = 0; cancelAnimationFrame(orb); cancelAnimationFrame(sTick); removeEventListener('scroll', onScroll); io.disconnect(); agents.forEach(a => a.el.remove()); document.body.classList.remove('b-dark'); };
 }
